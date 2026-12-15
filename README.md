@@ -25,7 +25,7 @@ docker-compose up -d --build
 5. Fix permissions for writable directories (first time only):
 
 ```bash
-docker exec forpro_x_qualifecms-app-1 chown -R www-data:www-data /var/www/html/site/sessions /var/www/html/site/accounts /var/www/html/media /var/www/html/content
+docker exec cms-app chown -R www-data:www-data /var/www/html/site/sessions /var/www/html/site/accounts /var/www/html/media /var/www/html/content
 ```
 
 This mounts the entire project and runs Apache with your local user permissions (UID 1000), so you can edit files directly from VS Code or terminal without permission issues.
