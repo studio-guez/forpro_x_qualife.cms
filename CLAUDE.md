@@ -53,7 +53,7 @@ The API is open on purpose. `api.basicAuth: false`, `api.allowInsecure: true` an
 - The frontend's KQL queries select fields by name: in `pages/index.vue` (the page and its `fetchedEvent` type) and in `server/routes/llms.txt.ts`. When you add or rename a blueprint field, update both.
 - KQL returns toggle fields as the strings `'true'` and `'false'`.
 - This compose file creates the Docker network `forpro_shared`. The frontend's compose file joins it as an external network and reaches this container at `http://cms-app`, so start this repo first.
-- The frontend currently sends broken Basic auth credentials (see its CLAUDE.md). Fix that before you turn on `kql.auth` or `api.basicAuth`.
+- The frontend sends Basic auth credentials, but its `/api/CMS_KQLRequest` proxy forwards any query the browser sends. Turning on `kql.auth` or `api.basicAuth` would not restrict what can be read through the frontend.
 
 ## Git
 
